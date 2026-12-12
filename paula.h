@@ -12,7 +12,7 @@
 // Read "audiodrivers/how_to_write_drivers.txt"
 #endif
 
-#define BPM_FRAC_BITS 52
+#define BPM_FRAC_BITS 56
 #define BPM_FRAC_SCALE (1ULL << BPM_FRAC_BITS)
 #define BPM_FRAC_MASK (BPM_FRAC_SCALE-1)
 
