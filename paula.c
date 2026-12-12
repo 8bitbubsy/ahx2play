@@ -416,14 +416,14 @@ static inline void processMixedSamplesAmigaPanning(uint32_t i, int16_t *out)
 	fL *= fMixNormalize;
 	fR *= fMixNormalize;
 
-	// left channel - 1-bit triangular dithering
+	// left channel - TPDF dither
 	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fL + fPrng) - fPrngStateL;
 	fPrngStateL = fPrng;
 	out32 = (int32_t)roundf(fOut);
 	out[0] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 
-	// right channel - 1-bit triangular dithering
+	// right channel - TPDF dither
 	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fR + fPrng) - fPrngStateR;
 	fPrngStateR = fPrng;
@@ -451,14 +451,14 @@ static inline void processMixedSamples(uint32_t i, int16_t *out)
 	fL *= fMixNormalize;
 	fR *= fMixNormalize;
 
-	// left channel - 1-bit triangular dithering
+	// left channel - TPDF dither
 	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fL + fPrng) - fPrngStateL;
 	fPrngStateL = fPrng;
 	out32 = (int32_t)roundf(fOut);
 	out[0] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 
-	// right channel - 1-bit triangular dithering
+	// right channel - TPDF dither
 	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fR + fPrng) - fPrngStateR;
 	fPrngStateR = fPrng;
